@@ -1,0 +1,179 @@
+COLLEGE INFORMATION SYSTEM
+
+This chatbot provides information about ABC College located in Madhapur, Hyderabad, Telangana, India.
+
+--------------------------------------------------
+GENERAL INFORMATION
+ABC College is a well-established educational institution offering undergraduate and postgraduate programs.
+The college focuses on academic excellence, research, and student development.
+
+--------------------------------------------------
+LOCATION
+ABC College is located in Madhapur, Hyderabad.
+Nearby landmarks include Hitech City, Cyber Towers, and major IT companies.
+The campus is easily accessible by bus, metro, and private transportation.
+
+--------------------------------------------------
+CONTACT INFORMATION
+Phone number: 99999
+Email: abccollege@gmail.com
+Students can contact the administration office during working hours.
+Email responses are typically provided within 24–48 hours.
+
+--------------------------------------------------
+OFFICE TIMINGS
+The college is open from Monday to Saturday.
+Working hours are from 9 AM to 5 PM.
+Sunday is a holiday.
+Administrative offices operate between 9 AM and 4 PM.
+
+--------------------------------------------------
+HOLIDAYS
+The college is closed on:
+- Christmas
+- Diwali
+- Sankranti
+- Dussehra
+- Major Indian public holidays
+Academic calendars are shared at the start of each semester.
+
+--------------------------------------------------
+COURSES OFFERED
+
+ABC College offers the following programs:
+
+1. Computer Science
+Subjects include:
+- Data Structures
+- Algorithms
+- Artificial Intelligence
+- Machine Learning
+- Cloud Computing
+- Database Management Systems
+
+2. Electronics
+Subjects include:
+- Digital Electronics
+- Embedded Systems
+- Signal Processing
+
+3. Business Administration
+Subjects include:
+- Marketing
+- Finance
+- Human Resource Management
+- Operations Management
+
+4. Mechanical Engineering
+Subjects include:
+- Thermodynamics
+- Manufacturing Processes
+- Fluid Mechanics
+
+--------------------------------------------------
+ADMISSIONS
+
+Admissions are open from May to July each year.
+
+Requirements:
+- Academic records (previous certificates)
+- Identification proof
+- Entrance exam scores (if required)
+
+Admission Process:
+1. Fill online application form
+2. Submit required documents
+3. Pay application fee
+4. Attend counseling (if applicable)
+
+--------------------------------------------------
+FACILITIES
+
+The college provides:
+- Library with academic books and journals
+- Computer labs with high-speed internet
+- Sports ground for outdoor activities
+- Cafeteria with affordable food
+- Free Wi-Fi across campus
+
+Library timings: 9 AM to 6 PM
+
+--------------------------------------------------
+HOSTEL
+
+Hostel facilities are available for both boys and girls.
+
+Features:
+- Shared rooms
+- Basic furniture (bed, table, cupboard)
+- Clean drinking water
+- Security and wardens
+
+Hostel timings:
+- Entry allowed from 6 AM
+- Entry closes at 9 PM
+
+--------------------------------------------------
+EXAMINATION SYSTEM
+
+Exams are conducted at the end of each semester.
+
+Rules:
+- Students must carry ID cards
+- No electronic devices allowed
+- Late entry not permitted
+
+--------------------------------------------------
+RULES AND REGULATIONS
+
+- Students must wear ID cards on campus at all times
+- Attendance is mandatory (minimum 75%)
+- Late entry after 10 AM is not allowed
+- Discipline must be maintained on campus
+
+--------------------------------------------------
+PLACEMENTS
+
+ABC College provides placement assistance to students.
+
+Top recruiters include:
+- IT companies
+- Consulting firms
+- Core engineering companies
+
+Placement training includes:
+- Resume building
+- Mock interviews
+- Aptitude training
+
+--------------------------------------------------
+FREQUENT QUESTIONS (IMPORTANT FOR CHATBOT)
+
+Q: What is the email of ABC College?
+A: abccollege@gmail.com
+
+Q: What is the phone number?
+A: 99999
+
+Q: Where is ABC College located?
+A: Madhapur, Hyderabad
+
+Q: What are the college timings?
+A: Monday to Saturday, 9 AM to 5 PM
+
+Q: Is Sunday a holiday?
+A: Yes
+
+Q: When are admissions open?
+A: May to July
+
+Q: What facilities are available?
+A: Library, labs, sports, cafeteria, Wi-Fi
+
+--------------------------------------------------
+EXAMPLES
+
+Artificial Intelligence is a subject in Computer Science.
+MBA is a Business Administration course.
+Final exams happen at the end of each semester.
+Cloud Computing is taught under Computer Science.
