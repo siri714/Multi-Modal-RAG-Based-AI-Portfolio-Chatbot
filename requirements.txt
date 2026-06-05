@@ -1,3 +1,5 @@
-openai
 streamlit
+openai
 python-dotenv
+numpy
+scikit-learn
