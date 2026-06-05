@@ -1,0 +1,2383 @@
+(PROJECT 1:E-COMMERCE SALES ANALYTICS DASHBOARD — KNOWLEDGE BASE FOR PORTFOLIO AI ASSISTANT
+Owner: Kshetrajna Siri Alluri
+Purpose: This knowledge file is written so the portfolio chatbot can answer recruiter questions about the E-commerce Sales Analytics project with exact numbers, SQL meaning, Power BI dashboard details, and business interpretation.
+Important truth rule for the chatbot: If a recruiter asks for a number or detail not present in this file, say: "I do not have that exact result in the project knowledge base." Do not invent results.
+
+=========
+Chunk 1 → Project Overview
+## Project Overview
+
+### Project Description
+
+This project is an end-to-end E-commerce Sales Analytics Dashboard built using SQL Server and Power BI. The purpose of the project is to analyze sales performance, profitability, customer behavior, customer segmentation, regional performance, product profitability, and monthly sales trends using transactional e-commerce data.
+
+### Dataset Summary
+
+* Source Dataset: Sample Superstore
+* SQL Table Used: dbo.Superstore_orders
+* Transaction Rows / Line Items Analyzed: 9,994
+* Distinct Orders: 5,009
+* Date Range: 2014-01-03 to 2017-12-30
+
+### Key Performance Metrics
+
+| Metric              | Result        |
+| ------------------- | ------------- |
+| Total Sales         | $2,297,200.86 |
+| Total Profit        | $286,397.02   |
+| Distinct Orders     | 5,009         |
+| Transaction Rows    | 9,994         |
+| Average Order Value | $458.61       |
+
+### Average Order Value Calculation
+
+Average Order Value was calculated as:
+
+Average Order Value = Total Sales ÷ Distinct Orders
+
+= $2,297,200.86 ÷ 5,009
+
+= $458.61
+
+### Business Questions Answered
+
+This project was designed to answer the following business questions:
+
+1. What is the overall size and financial performance of the business?
+2. Which product categories generate the most sales and profit?
+3. Which customers contribute the most profit?
+4. How can customers be segmented based on value?
+5. Which regions perform best by sales and profit?
+6. Who are the highest-profit customers within each region?
+7. Which products are the most profitable and least profitable?
+8. Which products generate high sales but negative profit?
+9. Which sub-categories contribute the most and least profit?
+10. How do monthly sales change over time?
+11. What business decisions can be made from the analysis?
+
+### Tools Used
+
+* SQL Server
+* T-SQL
+* Power BI
+* DAX
+
+### Analysis Areas Covered
+
+* KPI Analysis
+* Category Analysis
+* Customer Analysis
+* Customer Segmentation
+* Regional Performance Analysis
+* Regional Customer Ranking
+* Product Profitability Analysis
+* Advanced SQL Analysis
+* Power BI Dashboard Reporting
+* Business Decision Analysis
+
+### Project Outcome
+
+The project transformed raw transactional sales data into business insights that can support decision-making related to product strategy, customer retention, regional performance, profitability improvement, and overall business growth.
+
+
+
+Chunk 2 → KPI Analysis
+## KPI Analysis
+
+### Business Question Answered
+
+What is the overall size and financial performance of the e-commerce business?
+
+### Query Purpose
+
+This analysis was performed to establish baseline business metrics before conducting deeper category, customer, regional, and product-level analysis.
+
+The query used:
+
+* COUNT(*) to determine the total number of transaction rows.
+* COUNT(DISTINCT Order_ID) to determine the total number of unique orders.
+* SUM(Sales) to calculate total revenue.
+* SUM(Profit) to calculate total profit.
+
+### Exact Results
+
+| Metric                              | Result        | Meaning                                                    |
+| ----------------------------------- | ------------- | ---------------------------------------------------------- |
+| Total Transaction Rows / Line Items | 9,994         | Number of rows in the transactional dataset                |
+| Distinct Orders                     | 5,009         | Unique Order IDs used for Average Order Value calculations |
+| Total Sales Revenue                 | $2,297,200.86 | Total revenue generated                                    |
+| Total Profit                        | $286,397.02   | Net profit generated                                       |
+| Average Order Value                 | $458.61       | Average revenue generated per unique order                 |
+
+### Average Order Value Calculation
+
+Average Order Value = Total Sales ÷ Distinct Orders
+
+= $2,297,200.86 ÷ 5,009
+
+= $458.61
+
+### Business Interpretation
+
+The dataset contains 9,994 transaction line items representing 5,009 unique customer orders.
+
+The business generated:
+
+* $2,297,200.86 in total sales revenue
+* $286,397.02 in total profit
+
+The Average Order Value was $458.61, meaning that each order generated approximately $458.61 in revenue on average.
+
+These KPI metrics establish the overall scale and financial performance of the business and serve as the foundation for all subsequent category, customer, regional, product, and trend analyses.
+
+### Why This Analysis Was Performed
+
+This query was written first because every business analysis project requires baseline KPIs before deeper analysis can be performed.
+
+COUNT(*) was used to measure dataset size.
+
+SUM(Sales) was used to determine total revenue generated by the business.
+
+SUM(Profit) was used to determine whether the business generated profit.
+
+These metrics provide an executive-level summary of overall business performance before moving into more detailed analysis.
+
+### SQL Concepts Demonstrated
+
+* COUNT(*)
+* COUNT(DISTINCT)
+* SUM()
+* Basic KPI Aggregation
+* Executive Summary Reporting
+* Business Performance Measurement
+
+
+
+Chunk 3 → Category Analysis
+## Category Analysis
+
+### Business Question Answered
+
+Which product categories generated the most sales and which generated the most profit?
+
+### Query Purpose
+
+This analysis was performed to compare product category performance by both sales revenue and profit.
+
+The purpose was to understand whether the categories that generated the highest revenue also generated the highest profit.
+
+This was important because high sales alone do not always prove strong business health. A category can produce high revenue but still have weak profitability.
+
+### Sales by Category
+
+| Category        | Total Sales |
+| --------------- | ----------- |
+| Technology      | $836,154.03 |
+| Furniture       | $741,999.80 |
+| Office Supplies | $719,047.03 |
+
+### Profit by Category
+
+| Category        | Total Profit |
+| --------------- | ------------ |
+| Technology      | $145,454.95  |
+| Office Supplies | $122,490.80  |
+| Furniture       | $18,451.27   |
+
+### Main Result
+
+Technology produced the highest sales and the highest profit.
+
+Technology generated:
+
+* $836,154.03 in total sales
+* $145,454.95 in total profit
+
+Office Supplies generated:
+
+* $719,047.03 in total sales
+* $122,490.80 in total profit
+
+Furniture generated:
+
+* $741,999.80 in total sales
+* $18,451.27 in total profit
+
+### Business Interpretation
+
+Technology was the strongest category overall because it ranked first in both sales and profit.
+
+Furniture had high sales but much weaker profit.
+
+Furniture generated $741,999.80 in sales, which was higher than Office Supplies sales of $719,047.03. However, Furniture produced only $18,451.27 in profit, while Office Supplies produced $122,490.80 in profit.
+
+This shows that revenue alone does not prove business health.
+
+The category analysis revealed that a product category can appear successful based on sales volume but still contribute much less profit to the business.
+
+### Revenue vs Profit Insight
+
+The most important insight from this category analysis is that sales and profit must be evaluated together.
+
+Furniture had the second-highest sales but the lowest profit among the three categories.
+
+Office Supplies had slightly lower sales than Furniture but generated much stronger profit.
+
+This means Furniture may require further investigation into pricing, discounts, cost structure, or product mix.
+
+### Why This Analysis Was Performed
+
+This query was written to compare product areas and identify which categories were actually driving business value.
+
+The analysis intentionally checked both Sales and Profit because a category can sell a lot but still have weak profitability.
+
+The result showed Technology leading both sales and profit, while Furniture had high sales but weak profit.
+
+This demonstrates revenue vs profitability thinking.
+
+### SQL Concepts Demonstrated
+
+* SUM(Sales)
+* SUM(Profit)
+* GROUP BY Category
+* ORDER BY
+* Category-Level Aggregation
+* Revenue vs Profit Comparison
+* Business Performance Interpretation
+
+
+Chunk 4 → Customer Analysis
+## Customer Analysis
+
+### Business Question Answered
+
+Which customers contributed the most profit to the business?
+
+### Query Purpose
+
+This analysis was performed to identify the most valuable customers based on total profit contribution.
+
+The purpose was to understand which customers generated the highest profit, not just the highest sales.
+
+This is important because businesses usually do not treat every customer equally. High-profit customers can be targeted for retention, premium support, and loyalty campaigns.
+
+### Top 10 Customers by Profit
+
+| Customer Name        | Total Sales | Total Profit | Number of Orders |
+| -------------------- | ----------- | ------------ | ---------------- |
+| Tamara Chand         | $19,052.22  | $8,981.32    | 5                |
+| Raymond Buch         | $15,117.34  | $6,976.10    | 6                |
+| Sanjit Chand         | $14,142.33  | $5,757.41    | 9                |
+| Hunter Lopez         | $12,873.30  | $5,622.43    | 6                |
+| Adrian Barton        | $14,473.57  | $5,444.81    | 10               |
+| Tom Ashbrook         | $14,595.62  | $4,703.79    | 4                |
+| Christopher Martinez | $8,954.02   | $3,899.89    | 4                |
+| Keith Dawkins        | $8,181.26   | $3,038.63    | 12               |
+| Andy Reiter          | $6,608.45   | $2,884.62    | 6                |
+| Daniel Raglin        | $8,350.87   | $2,869.08    | 8                |
+
+### Main Result
+
+Tamara Chand was the most profitable customer.
+
+Tamara Chand generated:
+
+* $19,052.22 in total sales
+* $8,981.32 in total profit
+* 5 orders
+
+### Business Interpretation
+
+The customer analysis showed which customers contributed the highest profit to the business.
+
+Tamara Chand was the strongest customer by profit, generating $8,981.32 in profit from $19,052.22 in sales across 5 orders.
+
+Raymond Buch was the second most profitable customer, generating $6,976.10 in profit from $15,117.34 in sales across 6 orders.
+
+Sanjit Chand was the third most profitable customer, generating $5,757.41 in profit from $14,142.33 in sales across 9 orders.
+
+Hunter Lopez and Adrian Barton also contributed strong profit, with Hunter Lopez generating $5,622.43 profit and Adrian Barton generating $5,444.81 profit.
+
+### Profit-Focused Customer Insight
+
+This analysis focused on profit instead of only sales.
+
+A customer with high sales is not automatically the most valuable unless they also contribute strong profit.
+
+By ranking customers based on total profit, the business can identify customers who are most important for retention and relationship-building.
+
+### Why This Analysis Was Performed
+
+This query was written to identify the most valuable customers by grouping the data by Customer_Name and summing Profit.
+
+The analysis helps businesses understand which customers should receive more attention because high-profit customers can support retention strategy, premium support, and loyalty campaigns.
+
+### SQL Concepts Demonstrated
+
+* SUM(Sales)
+* SUM(Profit)
+* COUNT(DISTINCT Order ID)
+* GROUP BY Customer_Name
+* ORDER BY Total Profit
+* Customer-Level Aggregation
+* Profit-Based Ranking
+* Customer Behavior Analysis
+
+
+
+
+Chunk 5 → Customer Segmentation
+
+## Customer Segmentation
+
+### Business Question Answered
+
+How can customers be grouped by value based on their total sales?
+
+### Query Purpose
+
+This analysis was performed to group customers into value-based segments using their total sales.
+
+The purpose was to turn raw customer records into business groups that marketing teams can use for customer strategy, retention planning, and value-based analysis.
+
+### Segmentation Rules Used
+
+The customer segmentation query used a SQL CASE statement.
+
+The rules were:
+
+| Customer Value | Rule                                |
+| -------------- | ----------------------------------- |
+| High Value     | Total Sales >= $10,000              |
+| Mid Value      | Total Sales >= $5,000 and < $10,000 |
+| Low Value      | Total Sales < $5,000                |
+
+### Segment Results
+
+| Customer Value | Customer Count | Total Sales   | Total Profit | Average Sales Per Customer |
+| -------------- | -------------- | ------------- | ------------ | -------------------------- |
+| High Value     | 20             | $264,909.67   | $55,536.02   | $13,245.48                 |
+| Mid Value      | 97             | $647,048.60   | $84,777.06   | $6,670.60                  |
+| Low Value      | 676            | $1,385,242.59 | $146,083.94  | $2,049.18                  |
+
+### Top Customers by Total Sales From This Segmentation Query
+
+| Customer Name      | Total Sales | Total Profit | Number of Orders | Customer Value |
+| ------------------ | ----------- | ------------ | ---------------- | -------------- |
+| Sean Miller        | $25,043.05  | $-1,980.74   | 5                | High Value     |
+| Tamara Chand       | $19,052.22  | $8,981.32    | 5                | High Value     |
+| Raymond Buch       | $15,117.34  | $6,976.10    | 6                | High Value     |
+| Tom Ashbrook       | $14,595.62  | $4,703.79    | 4                | High Value     |
+| Adrian Barton      | $14,473.57  | $5,444.81    | 10               | High Value     |
+| Ken Lonsdale       | $14,175.23  | $806.86      | 12               | High Value     |
+| Sanjit Chand       | $14,142.33  | $5,757.41    | 9                | High Value     |
+| Hunter Lopez       | $12,873.30  | $5,622.43    | 6                | High Value     |
+| Sanjit Engle       | $12,209.44  | $2,650.68    | 11               | High Value     |
+| Christopher Conant | $12,129.07  | $2,177.05    | 5                | High Value     |
+
+### Main Result
+
+The segmentation query grouped customers into three value categories:
+
+* High Value customers
+* Mid Value customers
+* Low Value customers
+
+There were:
+
+* 20 High Value customers
+* 97 Mid Value customers
+* 676 Low Value customers
+
+Low Value customers had the largest customer count with 676 customers.
+
+High Value customers had the highest average sales per customer at $13,245.48.
+
+### Business Interpretation
+
+The customer segmentation analysis showed that customers were not evenly distributed across value groups.
+
+Low Value customers made up the largest group, with 676 customers. This group generated $1,385,242.59 in total sales and $146,083.94 in total profit.
+
+Mid Value customers included 97 customers. This group generated $647,048.60 in total sales and $84,777.06 in total profit.
+
+High Value customers included only 20 customers, but they generated $264,909.67 in total sales and $55,536.02 in total profit.
+
+This shows that a smaller group of High Value customers had much higher average sales per customer compared to the other groups.
+
+### Customer Value Insight
+
+Sean Miller had the highest total sales in the segmentation query with $25,043.05, but his total profit was negative at $-1,980.74.
+
+Tamara Chand had $19,052.22 in total sales and $8,981.32 in total profit.
+
+Raymond Buch had $15,117.34 in total sales and $6,976.10 in total profit.
+
+This shows that even within the High Value segment, high sales do not always mean high profit.
+
+### Why This Analysis Was Performed
+
+This query was written because segmentation turns raw customer records into business groups that marketing teams can actually use.
+
+A CTE called Customer_Sales was used to first calculate each customer’s:
+
+* Total sales
+* Total profit
+* Number of orders
+
+Then a CASE statement was used to label each customer as:
+
+* High Value
+* Mid Value
+* Low Value
+
+### SQL Concepts Demonstrated
+
+* CTE
+* SUM(Sales)
+* SUM(Profit)
+* COUNT(DISTINCT Order ID)
+* CASE Statement
+* Customer Value Segmentation
+* GROUP BY Customer_Name
+* Aggregation Before Segmentation
+* Business Rule Creation
+
+
+Chunk 6 → Regional Analysis
+## Regional Analysis
+
+### Business Question Answered
+
+Which regions perform best by sales and profit?
+
+### Query Purpose
+
+This analysis was performed to compare geographic performance across regions.
+
+The purpose was to understand whether the business performed better in the West, East, South, or Central region based on both sales and profit.
+
+This analysis supports regional marketing, sales strategy, and expansion decisions.
+
+### Regional Sales and Profit Performance
+
+| Region  | Sales Performance | Profit Performance |
+| ------- | ----------------- | ------------------ |
+| West    | $725,457.82       | $108,418.45        |
+| East    | $678,781.24       | $91,522.78         |
+| South   | $391,721.91       | $46,749.43         |
+| Central | $501,239.89       | $39,706.36         |
+
+### Main Result
+
+The West region was the strongest region by profit.
+
+West generated:
+
+* $725,457.82 in sales
+* $108,418.45 in profit
+
+East was the second strongest region by profit.
+
+East generated:
+
+* $678,781.24 in sales
+* $91,522.78 in profit
+
+South generated:
+
+* $391,721.91 in sales
+* $46,749.43 in profit
+
+Central generated:
+
+* $501,239.89 in sales
+* $39,706.36 in profit
+
+### Business Interpretation
+
+West was the strongest region because it generated the highest profit at $108,418.45.
+
+East was also a strong region, generating $91,522.78 in profit.
+
+Central had higher sales than South but lower profit.
+
+Central generated $501,239.89 in sales and $39,706.36 in profit.
+
+South generated lower sales at $391,721.91 but higher profit at $46,749.43.
+
+This means South was more profitable than Central despite having lower sales.
+
+### Revenue vs Profit Insight
+
+This analysis showed that sales and profit do not always move in the same direction.
+
+Central had higher sales than South, but South generated higher profit.
+
+This suggests that Central may need further review because it produced more revenue than South but less profit.
+
+### Why This Analysis Was Performed
+
+This query was written to compare geographic performance by grouping the data by Region.
+
+The goal was to identify which regions were strongest and which regions may require further analysis.
+
+The result showed West as the best region by profit.
+
+This type of analysis supports regional marketing, sales strategy, and expansion decisions.
+
+### SQL Concepts Demonstrated
+
+* SUM(Sales)
+* SUM(Profit)
+* GROUP BY Region
+* ORDER BY
+* Regional-Level Aggregation
+* Sales Performance Comparison
+* Profit Performance Comparison
+* Geographic Business Analysis
+
+
+Chunk 7 → Regional Customer Ranking
+## Regional Customer Ranking
+
+### Business Question Answered
+
+Who is the highest-profit customer in each region?
+
+### Query Purpose
+
+This analysis was performed to identify the top profit-generating customer within each region.
+
+The purpose was to avoid ranking customers only at the global level and instead find the highest-profit customer separately for Central, East, South, and West.
+
+This helps the business understand which customers matter most within each regional market.
+
+### Exact Regional Customer Ranking Result
+
+| Region  | Customer Name        | Total Sales | Total Profit |
+| ------- | -------------------- | ----------- | ------------ |
+| Central | Tamara Chand         | $18,437.14  | $8,745.06    |
+| East    | Hunter Lopez         | $10,522.55  | $5,045.86    |
+| South   | Christopher Martinez | $6,682.26   | $3,197.46    |
+| West    | Raymond Buch         | $14,345.28  | $6,807.09    |
+
+### Main Result
+
+The highest-profit customer in each region was:
+
+* Central: Tamara Chand with $8,745.06 profit
+* East: Hunter Lopez with $5,045.86 profit
+* South: Christopher Martinez with $3,197.46 profit
+* West: Raymond Buch with $6,807.09 profit
+
+### Business Interpretation
+
+This analysis showed that each region has its own highest-profit customer.
+
+Tamara Chand was the top customer in the Central region, generating $18,437.14 in sales and $8,745.06 in profit.
+
+Hunter Lopez was the top customer in the East region, generating $10,522.55 in sales and $5,045.86 in profit.
+
+Christopher Martinez was the top customer in the South region, generating $6,682.26 in sales and $3,197.46 in profit.
+
+Raymond Buch was the top customer in the West region, generating $14,345.28 in sales and $6,807.09 in profit.
+
+### Ranking Logic
+
+The query used RANK() with PARTITION BY Region.
+
+PARTITION BY Region was used so each region gets its own ranking instead of only ranking customers globally.
+
+This means the rank restarts separately for each region.
+
+Without PARTITION BY Region, SQL would only rank customers across the entire dataset and would not identify the top customer within each individual region.
+
+### Why This Analysis Was Performed
+
+This query was written to identify the highest-profit customer inside each region.
+
+The first CTE calculated customer profit by region.
+
+The second CTE ranked customers separately inside each region.
+
+This demonstrates regional customer intelligence and the use of window functions for grouped ranking.
+
+### SQL Concepts Demonstrated
+
+* CTE
+* SUM(Sales)
+* SUM(Profit)
+* GROUP BY Region
+* GROUP BY Customer_Name
+* RANK()
+* PARTITION BY Region
+* Regional Customer Ranking
+* Window Functions
+* Profit-Based Ranking
+
+
+
+Chunk 8 → Product Profitability Analysis
+## Product Profitability Analysis
+
+### Business Questions Answered
+
+Which products are most profitable, least profitable, and risky because they have high sales but negative profit?
+
+### Query Purpose
+
+This analysis was performed to evaluate product profitability from multiple angles.
+
+The purpose was to identify:
+
+* The most profitable products
+* The least profitable products
+* Products with high sales but negative profit
+* Profitability by sub-category
+
+This analysis is important because a product can look successful based on sales volume but still damage profitability.
+
+### Most Profitable Products — Top 10
+
+| Product Name                                                                | Product Sales | Product Profit |
+| --------------------------------------------------------------------------- | ------------- | -------------- |
+| Canon imageCLASS 2200 Advanced Copier                                       | $61,599.82    | $25,199.93     |
+| Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind | $27,453.38    | $7,753.04      |
+| Hewlett Packard LaserJet 3310 Copier                                        | $18,839.69    | $6,983.88      |
+| Canon PC1060 Personal Laser Copier                                          | $11,619.83    | $4,570.93      |
+| HP Designjet T520 Inkjet Large Format Printer - 24" Color                   | $18,374.90    | $4,094.98      |
+| Ativa V4110MDD Micro-Cut Shredder                                           | $7,699.89     | $3,772.95      |
+| 3D Systems Cube Printer, 2nd Generation, Magenta                            | $14,299.89    | $3,717.97      |
+| Plantronics Savi W720 Multi-Device Wireless Headset System                  | $9,367.29     | $3,696.28      |
+| Ibico EPK-21 Electric Binding System                                        | $15,875.92    | $3,345.28      |
+| Zebra ZM400 Thermal Label Printer                                           | $6,965.70     | $3,343.54      |
+
+### Least Profitable Products — Bottom 10
+
+| Product Name                                                      | Product Sales | Product Profit |
+| ----------------------------------------------------------------- | ------------- | -------------- |
+| Cubify CubeX 3D Printer Double Head Print                         | $11,099.96    | $-8,879.97     |
+| Lexmark MX611dhe Monochrome Laser Printer                         | $16,829.90    | $-4,589.97     |
+| Cubify CubeX 3D Printer Triple Head Print                         | $7,999.98     | $-3,839.99     |
+| Chromcraft Bull-Nose Wood Oval Conference Tables & Bases          | $9,917.64     | $-2,876.12     |
+| Bush Advantage Collection Racetrack Conference Table              | $9,544.73     | $-1,934.40     |
+| GBC DocuBind P400 Electric Binding System                         | $17,965.07    | $-1,878.17     |
+| Cisco TelePresence System EX90 Videoconferencing Unit             | $22,638.48    | $-1,811.08     |
+| Martin Yale Chadless Opener Electric Letter Opener                | $16,656.20    | $-1,299.18     |
+| Balt Solid Wood Round Tables                                      | $6,518.75     | $-1,201.06     |
+| BoxOffice By Design Rectangular and Half-Moon Meeting Room Tables | $1,706.25     | $-1,148.44     |
+
+### High-Sales but Negative-Profit Products
+
+| Product Name                                                  | Product Sales | Product Profit |
+| ------------------------------------------------------------- | ------------- | -------------- |
+| Cisco TelePresence System EX90 Videoconferencing Unit         | $22,638.48    | $-1,811.08     |
+| GBC DocuBind P400 Electric Binding System                     | $17,965.07    | $-1,878.17     |
+| High Speed Automatic Electric Letter Opener                   | $17,030.31    | $-262.00       |
+| Lexmark MX611dhe Monochrome Laser Printer                     | $16,829.90    | $-4,589.97     |
+| Martin Yale Chadless Opener Electric Letter Opener            | $16,656.20    | $-1,299.18     |
+| Riverside Palais Royal Lawyers Bookcase, Royale Cherry Finish | $15,610.97    | $-669.54       |
+| Bretford Rectangular Conference Table Tops                    | $12,995.29    | $-327.23       |
+| Cubify CubeX 3D Printer Double Head Print                     | $11,099.96    | $-8,879.97     |
+
+### Profitability by Sub-Category
+
+| Sub-Category | Subcategory Sales | Subcategory Profit |
+| ------------ | ----------------- | ------------------ |
+| Copiers      | $149,528.03       | $55,617.82         |
+| Phones       | $330,007.05       | $44,515.73         |
+| Accessories  | $167,380.32       | $41,936.64         |
+| Paper        | $78,479.21        | $34,053.57         |
+| Binders      | $203,412.73       | $30,221.76         |
+| Chairs       | $328,449.10       | $26,590.17         |
+| Storage      | $223,843.61       | $21,278.83         |
+| Appliances   | $107,532.16       | $18,138.01         |
+| Furnishings  | $91,705.16        | $13,059.14         |
+| Envelopes    | $16,476.40        | $6,964.18          |
+| Art          | $27,118.79        | $6,527.79          |
+| Labels       | $12,486.31        | $5,546.25          |
+| Machines     | $189,238.63       | $3,384.76          |
+| Fasteners    | $3,024.28         | $949.52            |
+| Supplies     | $46,673.54        | $-1,189.10         |
+| Bookcases    | $114,880.00       | $-3,472.56         |
+| Tables       | $206,965.53       | $-17,725.48        |
+
+### Main Results
+
+Canon imageCLASS 2200 Advanced Copier was the most profitable product.
+
+Canon imageCLASS 2200 Advanced Copier generated:
+
+* $61,599.82 in product sales
+* $25,199.93 in product profit
+
+Cubify CubeX 3D Printer Double Head Print was the least profitable product.
+
+Cubify CubeX 3D Printer Double Head Print generated:
+
+* $11,099.96 in product sales
+* $-8,879.97 in product profit
+
+Copiers were the most profitable sub-category.
+
+Copiers generated:
+
+* $149,528.03 in sub-category sales
+* $55,617.82 in sub-category profit
+
+Tables were the worst sub-category.
+
+Tables generated:
+
+* $206,965.53 in sub-category sales
+* $-17,725.48 in sub-category profit
+
+### Business Interpretation
+
+This product profitability analysis showed that product-level sales and product-level profit must be evaluated together.
+
+Canon imageCLASS 2200 Advanced Copier was the strongest product because it generated the highest profit of $25,199.93.
+
+Cubify CubeX 3D Printer Double Head Print was the weakest product because it generated the largest loss of $-8,879.97.
+
+The high-sales but negative-profit product analysis showed that some products generated large sales but still lost money.
+
+For example, Cisco TelePresence System EX90 Videoconferencing Unit generated $22,638.48 in sales but had $-1,811.08 in profit.
+
+GBC DocuBind P400 Electric Binding System generated $17,965.07 in sales but had $-1,878.17 in profit.
+
+Lexmark MX611dhe Monochrome Laser Printer generated $16,829.90 in sales but had $-4,589.97 in profit.
+
+This shows that high revenue can hide product-level losses.
+
+### Sub-Category Insight
+
+Copiers were the most profitable sub-category with $55,617.82 in profit.
+
+Phones were the second most profitable sub-category with $44,515.73 in profit.
+
+Accessories were the third most profitable sub-category with $41,936.64 in profit.
+
+Tables were the worst sub-category with $-17,725.48 in profit.
+
+Bookcases also had negative profit with $-3,472.56.
+
+Supplies also had negative profit with $-1,189.10.
+
+### Why This Analysis Was Performed
+
+This query analyzed product profitability from three angles:
+
+* Most profitable products
+* Products with high sales but negative profit
+* Least profitable products
+
+HAVING was used because the filter depended on aggregated totals, not individual rows.
+
+This was important because a product can look successful by sales volume but still damage profitability.
+
+### SQL Concepts Demonstrated
+
+* SUM(Sales)
+* SUM(Profit)
+* GROUP BY Product Name
+* GROUP BY Sub-Category
+* ORDER BY
+* HAVING
+* Product-Level Aggregation
+* Sub-Category-Level Aggregation
+* Most Profitable Product Analysis
+* Least Profitable Product Analysis
+* High-Sales Negative-Profit Analysis
+
+
+Chunk 9 → Advanced SQL Analysis
+## Advanced SQL Analysis
+
+### Business Questions Answered
+
+This advanced SQL analysis answered deeper business questions beyond basic KPI and GROUP BY analysis.
+
+The analysis covered:
+
+* Which product was the top product in each category?
+* Which products ranked highest within each sub-category?
+* What was the profit margin by category?
+* How did monthly sales accumulate over time?
+* How did monthly sales change compared to the previous month?
+* Who were the top customers within each customer value segment?
+
+### Query Purpose
+
+This analysis was performed to show advanced SQL thinking.
+
+The purpose was to use ranking, partitioning, profit margin calculations, running totals, LAG(), and customer ranking within segments to create business intelligence insights.
+
+This file demonstrated the ability to move beyond basic GROUP BY analysis into analytical SQL used in business intelligence work.
+
+### Top Product by Category
+
+This analysis used RANK() and PARTITION BY Category.
+
+| Category        | Product Name                                                                | Total Profit |
+| --------------- | --------------------------------------------------------------------------- | ------------ |
+| Furniture       | Hon Deluxe Fabric Upholstered Stacking Chairs, Rounded Back                 | $1,927.44    |
+| Office Supplies | Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind | $7,753.04    |
+| Technology      | Canon imageCLASS 2200 Advanced Copier                                       | $25,199.93   |
+
+### Product Ranking Within Sub-Category
+
+This analysis used ROW_NUMBER() and PARTITION BY Sub_Category.
+
+Top 3 products per sub-category were identified. Selected examples are shown below.
+
+| Sub-Category | Rank | Product Name                                                                     | Total Profit |
+| ------------ | ---- | -------------------------------------------------------------------------------- | ------------ |
+| Accessories  | 1    | Plantronics Savi W720 Multi-Device Wireless Headset System                       | $3,696.28    |
+| Accessories  | 2    | Plantronics CS510 - Over-the-Head monaural Wireless Headset System               | $3,085.03    |
+| Accessories  | 3    | Logitech Z-906 Speaker sys - home theater - 5.1-CH                               | $2,243.93    |
+| Binders      | 1    | Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind      | $7,753.04    |
+| Binders      | 2    | Ibico EPK-21 Electric Binding System                                             | $3,345.28    |
+| Binders      | 3    | Fellowes PB300 Plastic Comb Binding Machine                                      | $2,518.06    |
+| Copiers      | 1    | Canon imageCLASS 2200 Advanced Copier                                            | $25,199.93   |
+| Copiers      | 2    | Hewlett Packard LaserJet 3310 Copier                                             | $6,983.88    |
+| Copiers      | 3    | Canon PC1060 Personal Laser Copier                                               | $4,570.93    |
+| Machines     | 1    | HP Designjet T520 Inkjet Large Format Printer - 24" Color                        | $4,094.98    |
+| Machines     | 2    | Ativa V4110MDD Micro-Cut Shredder                                                | $3,772.95    |
+| Machines     | 3    | 3D Systems Cube Printer, 2nd Generation, Magenta                                 | $3,717.97    |
+| Phones       | 1    | Samsung Galaxy Mega 6.3                                                          | $1,822.76    |
+| Phones       | 2    | Apple iPhone 5                                                                   | $1,611.58    |
+| Phones       | 3    | Panasonic KX-TG9471B                                                             | $1,168.10    |
+| Tables       | 1    | SAFCO PlanMaster Heigh-Adjustable Drafting Table Base, 43w x 30d x 30-37h, Black | $608.04      |
+| Tables       | 2    | Hon Non-Folding Utility Tables                                                   | $541.65      |
+| Tables       | 3    | Bretford CR8500 Series Meeting Room Furniture                                    | $461.13      |
+
+### Profit Margin by Category
+
+| Category        | Total Sales | Total Profit | Profit Margin Percent |
+| --------------- | ----------- | ------------ | --------------------- |
+| Technology      | $836,154.03 | $145,454.95  | 17.40%                |
+| Office Supplies | $719,047.03 | $122,490.80  | 17.04%                |
+| Furniture       | $741,999.80 | $18,451.27   | 2.49%                 |
+
+### Profit Margin Interpretation
+
+Technology had the highest profit margin at 17.40%.
+
+Office Supplies had a similar strong profit margin at 17.04%.
+
+Furniture had the weakest profit margin at 2.49%.
+
+This shows that Furniture had high sales but much weaker profitability compared to Technology and Office Supplies.
+
+### Running Monthly Sales Totals and Monthly Sales Growth
+
+This analysis used running monthly sales total and monthly sales growth using LAG().
+
+The full query calculated:
+
+* Monthly sales
+* Running sales total
+* Previous month sales
+* Month-over-month dollar change
+* Month-over-month percentage change
+
+Because the full monthly output is long, the 2017 monthly results are shown below.
+
+| Year | Month | Monthly Sales | Running Sales Total | Previous Month Sales | MoM Change  | MoM Change Percent |
+| ---- | ----- | ------------- | ------------------- | -------------------- | ----------- | ------------------ |
+| 2017 | 1     | $43,971.37    | $1,607,956.98       | $96,999.04           | $-53,027.67 | -54.67%            |
+| 2017 | 2     | $20,301.13    | $1,628,258.11       | $43,971.37           | $-23,670.24 | -53.83%            |
+| 2017 | 3     | $58,872.35    | $1,687,130.47       | $20,301.13           | $38,571.22  | 190.00%            |
+| 2017 | 4     | $36,521.54    | $1,723,652.00       | $58,872.35           | $-22,350.82 | -37.96%            |
+| 2017 | 5     | $44,261.11    | $1,767,913.11       | $36,521.54           | $7,739.57   | 21.19%             |
+| 2017 | 6     | $52,981.73    | $1,820,894.84       | $44,261.11           | $8,720.62   | 19.70%             |
+| 2017 | 7     | $45,264.42    | $1,866,159.25       | $52,981.73           | $-7,717.31  | -14.57%            |
+| 2017 | 8     | $63,120.89    | $1,929,280.14       | $45,264.42           | $17,856.47  | 39.45%             |
+| 2017 | 9     | $87,866.65    | $2,017,146.79       | $63,120.89           | $24,745.76  | 39.20%             |
+| 2017 | 10    | $77,776.92    | $2,094,923.72       | $87,866.65           | $-10,089.73 | -11.48%            |
+| 2017 | 11    | $118,447.82   | $2,213,371.54       | $77,776.92           | $40,670.90  | 52.29%             |
+| 2017 | 12    | $83,829.32    | $2,297,200.86       | $118,447.82          | $-34,618.51 | -29.23%            |
+
+### Monthly Sales Highlights
+
+Best sales month was 2017-11 with $118,447.82 sales.
+
+Lowest sales month was 2014-02 with $4,519.89 sales.
+
+Largest dollar increase was 2014-09, increasing by $53,867.88 from the previous month.
+
+Largest dollar drop was 2016-01, decreasing by $-56,377.03 from the previous month.
+
+### Customer Ranking Within Segments
+
+This analysis used CASE + RANK() + PARTITION BY customer_segment.
+
+Top 5 customers per segment were:
+
+| Customer Value | Customer Rank | Customer Name    | Total Sales | Total Profit | Number of Orders |
+| -------------- | ------------- | ---------------- | ----------- | ------------ | ---------------- |
+| High Value     | 1             | Sean Miller      | $25,043.05  | $-1,980.74   | 5                |
+| High Value     | 2             | Tamara Chand     | $19,052.22  | $8,981.32    | 5                |
+| High Value     | 3             | Raymond Buch     | $15,117.34  | $6,976.10    | 6                |
+| High Value     | 4             | Tom Ashbrook     | $14,595.62  | $4,703.79    | 4                |
+| High Value     | 5             | Adrian Barton    | $14,473.57  | $5,444.81    | 10               |
+| Mid Value      | 1             | John Lee         | $9,799.92   | $228.91      | 11               |
+| Mid Value      | 2             | Grant Thornton   | $9,351.21   | $-4,108.66   | 3                |
+| Mid Value      | 3             | Helen Wasserman  | $9,300.25   | $2,164.16    | 8                |
+| Mid Value      | 4             | Tom Boeckenhauer | $9,133.99   | $2,798.37    | 7                |
+| Mid Value      | 5             | Peter Fuller     | $9,062.86   | $-614.29     | 4                |
+| Low Value      | 1             | Laurel Beltran   | $4,985.68   | $-52.19      | 8                |
+| Low Value      | 2             | Dave Hallsten    | $4,932.87   | $1,193.74    | 6                |
+| Low Value      | 3             | Irene Maddox     | $4,930.47   | $514.65      | 7                |
+| Low Value      | 4             | Ted Trevino      | $4,915.60   | $751.96      | 7                |
+| Low Value      | 5             | Kunst Miller     | $4,909.47   | $745.77      | 8                |
+
+### Business Interpretation
+
+The advanced SQL analysis showed that different SQL techniques were used for different business questions.
+
+RANK() was used to find the best product in each category.
+
+ROW_NUMBER() was used to rank products within each sub-category.
+
+Profit margin calculations were used to measure category efficiency.
+
+Running totals were used to track cumulative sales over time.
+
+LAG() was used to compare each month against the previous month.
+
+CASE + RANK() + PARTITION BY were used to rank customers inside value segments.
+
+### Why This Analysis Was Performed
+
+This file showed advanced SQL thinking.
+
+It used RANK() to find the best product in each category.
+
+It used ROW_NUMBER() to rank products inside subcategories.
+
+It used profit margin calculations to measure efficiency.
+
+It used running totals to track cumulative sales over time.
+
+It used LAG() to compare month-over-month sales.
+
+It used customer ranking inside value segments.
+
+These queries show the ability to move beyond basic GROUP BY analysis into analytical SQL used in business intelligence work.
+
+### SQL Concepts Demonstrated
+
+* RANK()
+* ROW_NUMBER()
+* PARTITION BY
+* LAG()
+* CASE
+* Running Totals
+* Profit Margin Calculation
+* Month-over-Month Analysis
+* Customer Segment Ranking
+* Advanced Business Analysis
+* Analytical SQL
+
+
+Chunk 10 → SQL Skills Demonstrated
+## SQL Skills Demonstrated
+
+### Purpose of This Section
+
+This section summarizes the SQL concepts used in the E-commerce Sales Analytics Dashboard project and explains why each concept mattered in the analysis.
+
+The SQL skills were used across KPI analysis, category analysis, customer analysis, customer segmentation, regional analysis, product profitability analysis, and advanced business analysis.
+
+### Key SQL Concepts Used
+
+| Concept                    | Meaning                                                                        | Where Used                                                         |
+| -------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| SUM()                      | Adds sales/profit values to create KPIs and grouped totals.                    | KPI, category, region, customer, product, monthly analysis         |
+| COUNT(*) / COUNT(DISTINCT) | Counts rows or unique orders/customers.                                        | KPI and customer order counts                                      |
+| GROUP BY                   | Aggregates data by category, region, customer, product, subcategory, month.    | Almost every analysis query                                        |
+| ORDER BY                   | Sorts results to reveal best/worst performers.                                 | Top customers, category ranking, products, regions                 |
+| CTE                        | Creates a readable temporary result so deeper logic can be built step-by-step. | Customer segmentation, regional ranking, advanced ranking          |
+| CASE                       | Creates business labels from numeric rules.                                    | Customer value segmentation                                        |
+| HAVING                     | Filters after aggregation.                                                     | High-sales but negative-profit products                            |
+| RANK()                     | Ranks rows and keeps ties with same rank.                                      | Top product per category, top customer by region, customer ranking |
+| ROW_NUMBER()               | Creates a unique rank order inside each group.                                 | Product ranking within sub-category                                |
+| PARTITION BY               | Restarts ranking/calculation separately for each group.                        | By region, category, sub-category, customer segment                |
+| LAG()                      | Looks at the previous row/month for comparison.                                | Monthly sales growth                                               |
+| Running Total              | Shows cumulative sales over time.                                              | Monthly sales trend analysis                                       |
+
+### KPI and Aggregation Skills
+
+The project used SUM() to calculate sales and profit totals.
+
+SUM(Sales) was used to calculate total revenue.
+
+SUM(Profit) was used to calculate total profit.
+
+COUNT(*) was used to count total transaction rows / line items.
+
+COUNT(DISTINCT) was used to count unique orders and customer order counts.
+
+These concepts were used in the KPI analysis and customer order count analysis.
+
+### Grouped Business Analysis Skills
+
+GROUP BY was used to aggregate data by:
+
+* Category
+* Region
+* Customer
+* Product
+* Sub-category
+* Month
+
+This allowed the analysis to compare performance across product areas, geographic regions, customers, products, sub-categories, and time periods.
+
+ORDER BY was used to sort results and reveal:
+
+* Top customers
+* Category ranking
+* Product ranking
+* Regional performance
+* Best and worst performers
+
+### CTE Skills
+
+CTEs were used to create readable temporary results so deeper logic could be built step-by-step.
+
+CTEs were used in:
+
+* Customer segmentation
+* Regional ranking
+* Advanced ranking
+
+The customer segmentation query used a CTE called Customer_Sales to first calculate each customer’s total sales, total profit, and number of orders.
+
+The regional customer ranking query used two CTEs:
+
+* The first CTE calculated customer profit by region.
+* The second CTE ranked customers separately inside each region.
+
+### CASE Statement Skills
+
+CASE was used to create business labels from numeric rules.
+
+It was used in customer value segmentation.
+
+The segmentation rules were:
+
+* High Value = total sales >= $10,000
+* Mid Value = total sales >= $5,000 and < $10,000
+* Low Value = total sales < $5,000
+
+This transformed raw customer totals into business-friendly customer groups.
+
+### HAVING Skills
+
+HAVING was used to filter after aggregation.
+
+It was used in the high-sales but negative-profit product analysis.
+
+This was needed because the filter depended on aggregated totals, not individual rows.
+
+The analysis looked for products where aggregated sales were high but aggregated profit was negative.
+
+### Window Function Skills
+
+Window functions were used for ranking and trend analysis.
+
+RANK() was used to rank rows while keeping ties with the same rank.
+
+RANK() was used for:
+
+* Top product per category
+* Top customer by region
+* Customer ranking
+
+ROW_NUMBER() was used to create a unique rank order inside each group.
+
+ROW_NUMBER() was used for:
+
+* Product ranking within sub-category
+
+PARTITION BY was used to restart ranking or calculations separately for each group.
+
+PARTITION BY was used by:
+
+* Region
+* Category
+* Sub-category
+* Customer segment
+
+### LAG() and Monthly Growth Skills
+
+LAG() was used to look at the previous row/month for comparison.
+
+It was used in monthly sales growth analysis.
+
+LAG() allowed the project to compare each month’s sales against the previous month’s sales.
+
+This supported month-over-month analysis.
+
+### Running Total Skills
+
+Running totals were used to show cumulative sales over time.
+
+This was used in monthly sales trend analysis.
+
+The running sales total tracked how total sales accumulated across the dataset over time.
+
+### Business Intelligence Skill Demonstrated
+
+These SQL concepts showed that the project was not only basic querying.
+
+The project used SQL to create:
+
+* Executive KPIs
+* Category-level analysis
+* Customer-level analysis
+* Customer segmentation
+* Regional performance analysis
+* Product profitability analysis
+* Advanced ranking analysis
+* Monthly trend analysis
+* Business decision support
+
+### Recruiter-Ready Summary
+
+This project demonstrates SQL skills including aggregation, GROUP BY, ORDER BY, CTEs, CASE statements, customer segmentation, HAVING filters, window functions, RANK(), ROW_NUMBER(), PARTITION BY, LAG(), running totals, month-over-month analysis, and profit margin calculations.
+
+
+Chunk 11 → Power BI Dashboard
+## Power BI Dashboard
+
+### Dashboard File
+
+The Power BI file is named Ecommerce_Sales_Analysis.pbix.
+
+### Dashboard Purpose
+
+The Power BI dashboard was created to present the SQL analysis results visually and make the e-commerce sales analytics project easier to understand for business users and recruiters.
+
+The dashboard connects the analysis to business reporting by showing sales, profit, order metrics, customer value, regional performance, product profitability, and monthly sales trends.
+
+### Dashboard Structure
+
+The Power BI file contains 3 report pages:
+
+* Page 1: Executive Overview
+* Page 2: Customer Analysis
+* Page 3: Profit by Sub-Category / Product Profitability
+
+### Page 1: Executive Overview
+
+Page 1 gives a high-level summary of business performance.
+
+It includes:
+
+| Visual     | Metric / Field Used                                                                |
+| ---------- | ---------------------------------------------------------------------------------- |
+| Card       | Total Sales using Sum(Sales)                                                       |
+| Card       | Total Profit using Sum(Profit)                                                     |
+| Card       | Total Orders / order metric                                                        |
+| Card       | Average Order Value using DAX measure: DIVIDE(SUM(Sales), DISTINCTCOUNT(Order ID)) |
+| Bar Chart  | Sales by Category                                                                  |
+| Bar Chart  | Profit by Category                                                                 |
+| Bar Chart  | Sales by Region                                                                    |
+| Line Chart | Sales trend by Order Date hierarchy                                                |
+
+### Page 1 Interpretation
+
+The Executive Overview page was designed to show the main business KPIs and performance trends in one place.
+
+It helps users quickly understand:
+
+* Total sales
+* Total profit
+* Total orders / order metric
+* Average order value
+* Sales by category
+* Profit by category
+* Sales by region
+* Sales trend over time
+
+### Page 2: Customer Analysis
+
+Page 2 focuses on customer behavior and customer value.
+
+It includes:
+
+| Visual    | Metric / Field Used                                                             |
+| --------- | ------------------------------------------------------------------------------- |
+| Bar Chart | Profit by Customer Name                                                         |
+| Pie Chart | Customer Value distribution using High Value, Mid Value, and Low Value segments |
+| Table     | Top customer by profit in each region from 06_regional_customer_ranking results |
+
+### Page 2 Interpretation
+
+The Customer Analysis page was designed to show which customers contributed the most profit and how customers were distributed across value segments.
+
+It helps users understand:
+
+* Profit by customer
+* Customer value distribution
+* High Value, Mid Value, and Low Value customer groups
+* Top customer by profit in each region
+
+### Page 3: Profit by Sub-Category / Product Profitability
+
+Page 3 focuses on product profitability and product risk.
+
+It includes:
+
+| Visual       | Metric / Field Used                                           |
+| ------------ | ------------------------------------------------------------- |
+| Bar Chart    | Most profitable products from 7 Results                       |
+| Bar Chart    | Least profitable products from 7 least profit product Results |
+| Table        | High-sales but negative-profit products                       |
+| Column Chart | Sub-category sales and profit                                 |
+
+### Page 3 Interpretation
+
+The Product Profitability page was designed to show which products and sub-categories were helping or hurting profitability.
+
+It helps users understand:
+
+* Most profitable products
+* Least profitable products
+* High-sales but negative-profit products
+* Sub-category sales and profit
+
+### Power BI DAX / Modeling Details
+
+The dashboard used a calculated column and a DAX measure.
+
+### Calculated Column: Customer Value
+
+The calculated column was named Customer Value.
+
+The logic was:
+
+* If each customer total sales >= $10,000, then High Value
+* Else if each customer total sales >= $5,000, then Mid Value
+* Else Low Value
+
+This supports segmentation visuals.
+
+### DAX Measure: Average Order Value
+
+The DAX measure was:
+
+Average Order Value = DIVIDE(SUM(Sales), DISTINCTCOUNT(Order ID))
+
+This avoids dividing by row count and gives average revenue per unique order.
+
+### Dashboard Analysis Areas Covered
+
+The Power BI dashboard covered:
+
+* Executive KPIs
+* Total Sales
+* Total Profit
+* Total Orders / Order Metric
+* Average Order Value
+* Sales by Category
+* Profit by Category
+* Sales by Region
+* Sales Trend by Order Date Hierarchy
+* Profit by Customer Name
+* Customer Value Distribution
+* Top Customer by Profit in Each Region
+* Most Profitable Products
+* Least Profitable Products
+* High-Sales but Negative-Profit Products
+* Sub-Category Sales and Profit
+
+### Business Value of the Dashboard
+
+The dashboard turns SQL query results into visual business insights.
+
+It allows users to see the overall business performance, identify profitable and risky areas, compare customer value, and understand product profitability through Power BI visuals.
+
+### Recruiter-Ready Summary
+
+The Power BI dashboard contains 3 report pages: Executive Overview, Customer Analysis, and Profit by Sub-Category / Product Profitability.
+
+It uses KPI cards, bar charts, a pie chart, a table, a line chart, and a column chart to show sales, profit, orders, average order value, category performance, regional performance, customer value, top regional customers, product profitability, and sub-category performance.
+
+It also includes a Customer Value calculated column and an Average Order Value DAX measure using DIVIDE(SUM(Sales), DISTINCTCOUNT(Order ID)).
+
+Chunk 12 → Recruiter Q&A
+## Recruiter Q&A
+
+### Purpose of This Section
+
+This section contains recruiter-ready questions and answers for the E-commerce Sales Analytics Dashboard project.
+
+The answers are written so the portfolio chatbot can respond clearly when recruiters ask about the project, the analysis, the SQL skills, the Power BI dashboard, and the business insights.
+
+### Q: What is this project about?
+
+A: It is an end-to-end e-commerce sales analytics project using SQL Server and Power BI. I analyzed 9,994 transaction rows from the Superstore dataset to identify sales performance, profitability, customer value, product performance, regional performance, and monthly trends.
+
+### Q: What were the main KPIs?
+
+A: Total sales $2,297,200.86, total profit $286,397.02, 9,994 transaction rows, 5,009 distinct orders, and average order value $458.61.
+
+### Q: What was the most important insight?
+
+A: The most important insight was that revenue and profit tell different stories. For example, Furniture had $741,999.80 in sales but only $18,451.27 profit, while Office Supplies had slightly lower sales at $719,047.03 but much higher profit at $122,490.80. Also, some high-sales products had negative profit, which means high revenue can hide losses.
+
+### Q: Which category performed best?
+
+A: Technology performed best overall, with $836,154.03 in sales and $145,454.95 in profit. It also had the strongest profit margin at 17.40%.
+
+### Q: Which region performed best?
+
+A: The West region performed best by profit, with $725,457.82 in sales and $108,418.45 in profit.
+
+### Q: Who was the most profitable customer?
+
+A: Tamara Chand was the most profitable customer overall, generating $8,981.32 profit and $19,052.22 sales across 5 distinct orders.
+
+### Q: Who were the top customers by region?
+
+A: Central: Tamara Chand with $8,745.06 profit. East: Hunter Lopez with $5,045.86 profit. South: Christopher Martinez with $3,197.46 profit. West: Raymond Buch with $6,807.09 profit.
+
+### Q: Which product was most profitable?
+
+A: Canon imageCLASS 2200 Advanced Copier was the most profitable product, generating $25,199.93 profit.
+
+### Q: Which product was least profitable?
+
+A: Cubify CubeX 3D Printer Double Head Print was the least profitable product, generating -$8,879.97 profit.
+
+### Q: Which sub-category was most profitable?
+
+A: Copiers were the most profitable sub-category with $149,528.03 in sales and $55,617.82 in profit.
+
+### Q: Which sub-category was worst?
+
+A: Tables were the least profitable sub-category with $206,965.53 in sales but -$17,725.48 profit.
+
+### Q: What SQL skills does this project demonstrate?
+
+A: It demonstrates aggregation, GROUP BY, ORDER BY, CTEs, CASE statements, customer segmentation, HAVING filters, window functions, RANK(), ROW_NUMBER(), PARTITION BY, LAG(), running totals, month-over-month analysis, and profit margin calculations.
+
+### Q: Why did you use RANK() and PARTITION BY?
+
+A: I used RANK() with PARTITION BY when I needed rankings inside each group, such as top customer within each region or top product within each category. Without PARTITION BY, SQL would rank everything globally instead of restarting the rank for each group.
+
+### Q: Why did you use HAVING?
+
+A: I used HAVING to filter products after aggregation. For example, to find products where total sales were greater than $10,000 but total profit was negative, the condition had to be applied after GROUP BY.
+
+### Q: What would you improve next?
+
+A: I would add forecasting, customer lifetime value, discount impact analysis, shipping cost analysis, interactive filters, and an AI portfolio assistant that can answer recruiter questions from the project knowledge base with citations.
+
+### Q: What makes this project hireable?
+
+A: It connects SQL analysis to business decisions. It does not only show charts; it answers questions about revenue, profit, customers, regions, product risks, trends, and dashboard storytelling using exact metrics.
+
+### Recruiter-Ready Summary
+
+This project can be explained as an end-to-end e-commerce analytics project using SQL Server and Power BI.
+
+It analyzed 9,994 transaction rows and 5,009 distinct orders.
+
+The project identified $2,297,200.86 in total sales, $286,397.02 in total profit, and $458.61 average order value.
+
+The analysis showed that Technology was the strongest category, West was the strongest region by profit, Tamara Chand was the most profitable customer, Canon imageCLASS 2200 Advanced Copier was the most profitable product, and Tables were the least profitable sub-category.
+
+The project demonstrates SQL, Power BI, DAX, KPI analysis, customer segmentation, product profitability analysis, regional analysis, window functions, and business storytelling.
+
+
+
+Chunk 13 → Business Decision Summary
+## Business Decision Summary
+
+### Purpose of This Section
+
+This section summarizes the business decisions and recommendations that came from the E-commerce Sales Analytics Dashboard project.
+
+The recommendations are based on the SQL analysis, Power BI dashboard, KPI analysis, category analysis, customer analysis, regional analysis, product profitability analysis, and monthly trend analysis.
+
+### Business Recommendation 1: Focus Growth Around Technology
+
+Focus growth and premium strategy around Technology because it leads sales, profit, and margin.
+
+Technology generated:
+
+* $836,154.03 in total sales
+* $145,454.95 in total profit
+* 17.40% profit margin
+
+### Business Interpretation
+
+Technology was the strongest category because it had the highest sales, highest profit, and highest profit margin.
+
+This makes Technology a strong area for growth strategy and premium business focus.
+
+### Business Recommendation 2: Investigate Furniture Profitability
+
+Investigate Furniture profitability because it has high sales but only 2.49% profit margin.
+
+Furniture generated:
+
+* $741,999.80 in total sales
+* $18,451.27 in total profit
+* 2.49% profit margin
+
+### Business Interpretation
+
+Furniture had high sales but weak profitability.
+
+This means Furniture may require further review because revenue alone does not prove business health.
+
+### Business Recommendation 3: Protect and Retain High-Profit Customers
+
+Protect and retain high-profit customers such as:
+
+* Tamara Chand
+* Raymond Buch
+* Sanjit Chand
+* Hunter Lopez
+* Adrian Barton
+
+### Customer Profit Details
+
+| Customer Name | Total Sales | Total Profit | Number of Orders |
+| ------------- | ----------- | ------------ | ---------------- |
+| Tamara Chand  | $19,052.22  | $8,981.32    | 5                |
+| Raymond Buch  | $15,117.34  | $6,976.10    | 6                |
+| Sanjit Chand  | $14,142.33  | $5,757.41    | 9                |
+| Hunter Lopez  | $12,873.30  | $5,622.43    | 6                |
+| Adrian Barton | $14,473.57  | $5,444.81    | 10               |
+
+### Business Interpretation
+
+These customers generated strong profit and should be prioritized for retention, premium support, and loyalty campaigns.
+
+### Business Recommendation 4: Review Pricing, Discount, and Cost Structure for High-Sales but Negative-Profit Products
+
+Review pricing, discount, and cost structure for high-sales but negative-profit products.
+
+### High-Sales but Negative-Profit Products
+
+| Product Name                                                  | Product Sales | Product Profit |
+| ------------------------------------------------------------- | ------------- | -------------- |
+| Cisco TelePresence System EX90 Videoconferencing Unit         | $22,638.48    | $-1,811.08     |
+| GBC DocuBind P400 Electric Binding System                     | $17,965.07    | $-1,878.17     |
+| High Speed Automatic Electric Letter Opener                   | $17,030.31    | $-262.00       |
+| Lexmark MX611dhe Monochrome Laser Printer                     | $16,829.90    | $-4,589.97     |
+| Martin Yale Chadless Opener Electric Letter Opener            | $16,656.20    | $-1,299.18     |
+| Riverside Palais Royal Lawyers Bookcase, Royale Cherry Finish | $15,610.97    | $-669.54       |
+| Bretford Rectangular Conference Table Tops                    | $12,995.29    | $-327.23       |
+| Cubify CubeX 3D Printer Double Head Print                     | $11,099.96    | $-8,879.97     |
+
+### Business Interpretation
+
+These products generated high sales but negative profit.
+
+This means they may look successful by revenue, but they hurt profitability.
+
+They should be reviewed for pricing, discounts, cost structure, or product strategy.
+
+### Business Recommendation 5: Prioritize West and East Regions for Profit Performance
+
+Prioritize West and East regions for profit performance while investigating why Central has lower profit relative to its sales.
+
+### Regional Profit Details
+
+| Region  | Sales Performance | Profit Performance |
+| ------- | ----------------- | ------------------ |
+| West    | $725,457.82       | $108,418.45        |
+| East    | $678,781.24       | $91,522.78         |
+| South   | $391,721.91       | $46,749.43         |
+| Central | $501,239.89       | $39,706.36         |
+
+### Business Interpretation
+
+West was the strongest region by profit with $108,418.45.
+
+East was the second strongest region by profit with $91,522.78.
+
+Central generated $501,239.89 in sales but only $39,706.36 in profit.
+
+South generated lower sales than Central, with $391,721.91, but higher profit at $46,749.43.
+
+This means Central should be investigated because it had higher sales than South but lower profit.
+
+### Business Recommendation 6: Watch Monthly Seasonality
+
+Watch monthly seasonality because November 2017 was the highest sales month, while February 2014 was the lowest.
+
+### Monthly Trend Details
+
+* Best sales month: 2017-11 with $118,447.82 sales
+* Lowest sales month: 2014-02 with $4,519.89 sales
+* Largest dollar increase: 2014-09, increasing by $53,867.88 from the previous month
+* Largest dollar drop: 2016-01, decreasing by $-56,377.03 from the previous month
+
+### Business Interpretation
+
+Monthly sales fluctuated across the dataset.
+
+The strongest month was November 2017 with $118,447.82 in sales.
+
+The weakest month was February 2014 with $4,519.89 in sales.
+
+The largest increase happened in September 2014, while the largest drop happened in January 2016.
+
+This shows that monthly seasonality and sales timing should be monitored.
+
+### Final Business Summary
+
+The project showed that business performance should not be judged by sales alone.
+
+The main business decisions were:
+
+* Focus growth around Technology because it leads sales, profit, and margin.
+* Investigate Furniture because it has high sales but weak profit margin.
+* Retain high-profit customers such as Tamara Chand, Raymond Buch, Sanjit Chand, Hunter Lopez, and Adrian Barton.
+* Review high-sales but negative-profit products because they hurt profitability.
+* Prioritize West and East regions while investigating Central profitability.
+* Watch monthly seasonality because sales changed significantly across months.
+
+### Recruiter-Ready Summary
+
+This project connects SQL analysis to business decisions.
+
+It does not only show charts. It answers questions about revenue, profit, customers, regions, product risks, trends, and dashboard storytelling using exact metrics.
+
+### Purpose of This Section
+
+This section summarizes the business decisions and recommendations that came from the E-commerce Sales Analytics Dashboard project.
+
+The recommendations are based on the SQL analysis, Power BI dashboard, KPI analysis, category analysis, customer analysis, regional analysis, product profitability analysis, and monthly trend analysis.
+
+### Business Recommendation 1: Focus Growth Around Technology
+
+Focus growth and premium strategy around Technology because it leads sales, profit, and margin.
+
+Technology generated:
+
+* $836,154.03 in total sales
+* $145,454.95 in total profit
+* 17.40% profit margin
+
+### Business Interpretation
+
+Technology was the strongest category because it had the highest sales, highest profit, and highest profit margin.
+
+This makes Technology a strong area for growth strategy and premium business focus.
+
+### Business Recommendation 2: Investigate Furniture Profitability
+
+Investigate Furniture profitability because it has high sales but only 2.49% profit margin.
+
+Furniture generated:
+
+* $741,999.80 in total sales
+* $18,451.27 in total profit
+* 2.49% profit margin
+
+### Business Interpretation
+
+Furniture had high sales but weak profitability.
+
+This means Furniture may require further review because revenue alone does not prove business health.
+
+### Business Recommendation 3: Protect and Retain High-Profit Customers
+
+Protect and retain high-profit customers such as:
+
+* Tamara Chand
+* Raymond Buch
+* Sanjit Chand
+* Hunter Lopez
+* Adrian Barton
+
+### Customer Profit Details
+
+| Customer Name | Total Sales | Total Profit | Number of Orders |
+| ------------- | ----------- | ------------ | ---------------- |
+| Tamara Chand  | $19,052.22  | $8,981.32    | 5                |
+| Raymond Buch  | $15,117.34  | $6,976.10    | 6                |
+| Sanjit Chand  | $14,142.33  | $5,757.41    | 9                |
+| Hunter Lopez  | $12,873.30  | $5,622.43    | 6                |
+| Adrian Barton | $14,473.57  | $5,444.81    | 10               |
+
+### Business Interpretation
+
+These customers generated strong profit and should be prioritized for retention, premium support, and loyalty campaigns.
+
+### Business Recommendation 4: Review Pricing, Discount, and Cost Structure for High-Sales but Negative-Profit Products
+
+Review pricing, discount, and cost structure for high-sales but negative-profit products.
+
+### High-Sales but Negative-Profit Products
+
+| Product Name                                                  | Product Sales | Product Profit |
+| ------------------------------------------------------------- | ------------- | -------------- |
+| Cisco TelePresence System EX90 Videoconferencing Unit         | $22,638.48    | $-1,811.08     |
+| GBC DocuBind P400 Electric Binding System                     | $17,965.07    | $-1,878.17     |
+| High Speed Automatic Electric Letter Opener                   | $17,030.31    | $-262.00       |
+| Lexmark MX611dhe Monochrome Laser Printer                     | $16,829.90    | $-4,589.97     |
+| Martin Yale Chadless Opener Electric Letter Opener            | $16,656.20    | $-1,299.18     |
+| Riverside Palais Royal Lawyers Bookcase, Royale Cherry Finish | $15,610.97    | $-669.54       |
+| Bretford Rectangular Conference Table Tops                    | $12,995.29    | $-327.23       |
+| Cubify CubeX 3D Printer Double Head Print                     | $11,099.96    | $-8,879.97     |
+
+### Business Interpretation
+
+These products generated high sales but negative profit.
+
+This means they may look successful by revenue, but they hurt profitability.
+
+They should be reviewed for pricing, discounts, cost structure, or product strategy.
+
+### Business Recommendation 5: Prioritize West and East Regions for Profit Performance
+
+Prioritize West and East regions for profit performance while investigating why Central has lower profit relative to its sales.
+
+### Regional Profit Details
+
+| Region  | Sales Performance | Profit Performance |
+| ------- | ----------------- | ------------------ |
+| West    | $725,457.82       | $108,418.45        |
+| East    | $678,781.24       | $91,522.78         |
+| South   | $391,721.91       | $46,749.43         |
+| Central | $501,239.89       | $39,706.36         |
+
+### Business Interpretation
+
+West was the strongest region by profit with $108,418.45.
+
+East was the second strongest region by profit with $91,522.78.
+
+Central generated $501,239.89 in sales but only $39,706.36 in profit.
+
+South generated lower sales than Central, with $391,721.91, but higher profit at $46,749.43.
+
+This means Central should be investigated because it had higher sales than South but lower profit.
+
+### Business Recommendation 6: Watch Monthly Seasonality
+
+Watch monthly seasonality because November 2017 was the highest sales month, while February 2014 was the lowest.
+
+### Monthly Trend Details
+
+* Best sales month: 2017-11 with $118,447.82 sales
+* Lowest sales month: 2014-02 with $4,519.89 sales
+* Largest dollar increase: 2014-09, increasing by $53,867.88 from the previous month
+* Largest dollar drop: 2016-01, decreasing by $-56,377.03 from the previous month
+
+### Business Interpretation
+
+Monthly sales fluctuated across the dataset.
+
+The strongest month was November 2017 with $118,447.82 in sales.
+
+The weakest month was February 2014 with $4,519.89 in sales.
+
+The largest increase happened in September 2014, while the largest drop happened in January 2016.
+
+This shows that monthly seasonality and sales timing should be monitored.
+
+### Final Business Summary
+
+The project showed that business performance should not be judged by sales alone.
+
+The main business decisions were:
+
+* Focus growth around Technology because it leads sales, profit, and margin.
+* Investigate Furniture because it has high sales but weak profit margin.
+* Retain high-profit customers such as Tamara Chand, Raymond Buch, Sanjit Chand, Hunter Lopez, and Adrian Barton.
+* Review high-sales but negative-profit products because they hurt profitability.
+* Prioritize West and East regions while investigating Central profitability.
+* Watch monthly seasonality because sales changed significantly across months.
+
+### Recruiter-Ready Summary
+
+This project connects SQL analysis to business decisions.
+
+It does not only show charts. It answers questions about revenue, profit, customers, regions, product risks, trends, and dashboard storytelling using exact metrics.)
+
+
+
+(PROJECT 2: MULTIMODAL RAG AI PORTFOLIO ASSISTANT -— KNOWLEDGE BASE FOR PORTFOLIO AI ASSISTANT
+Owner: Kshetrajna Siri Alluri
+
+Chunk 14 → AI Portfolio Assistant Chatbot
+
+## AI Portfolio Assistant Chatbot
+
+### Project Description
+
+This project is an AI Portfolio Assistant built using Python, Streamlit, OpenAI API, a structured knowledge base, embeddings, vector search, and image upload support.
+
+The chatbot is designed to answer questions about Siri's projects using information from `knowledge.txt11.txt`.
+
+### Technologies Used
+
+* Python
+* Streamlit
+* OpenAI API
+* GPT-5.2
+* OpenAI Embeddings
+* text-embedding-3-small
+* NumPy
+* Scikit-Learn
+* dotenv
+* Base64
+* HTML inside Streamlit markdown
+
+### Main Files Used
+
+* `app.py`
+* `.env`
+* `knowledge.txt11.txt`
+
+### API Key Handling
+
+The chatbot loads the OpenAI API key from a `.env` file using `load_dotenv()`.
+
+The API key is read using:
+
+`os.getenv("OPENAI_API_KEY")`
+
+If the API key is missing, the app shows an error message and stops using:
+
+`st.error()`
+
+and
+
+`st.stop()`
+
+### Knowledge Base
+
+The chatbot uses a local file named `knowledge.txt`.
+
+The `load_knowledge()` function opens the file and reads the full knowledge base using UTF-8 encoding.
+
+If `knowledge.txt` is not found, the function returns an empty string.
+
+### Knowledge Base Chunking
+
+The chatbot splits the knowledge base into chunks using the `chunk_knowledge()` function.
+
+The chunking logic checks for lines that start with:
+
+`Chunk `
+
+Whenever a new chunk starts, the previous chunk is saved.
+
+This allows the chatbot to separate the knowledge base into multiple project sections instead of treating the whole file as one block.
+
+### Embeddings
+
+The chatbot uses OpenAI Embeddings through the model:
+
+`text-embedding-3-small`
+
+The `get_embedding()` function sends text to OpenAI and returns the embedding vector.
+
+Embeddings are created for every chunk in the knowledge base.
+
+### Vector Storage
+
+The chatbot stores chunk embeddings using NumPy arrays.
+
+The `create_chunk_embeddings()` function loops through all chunks, gets an embedding for each chunk, and returns them as a NumPy array.
+
+Streamlit caching is used with:
+
+`@st.cache_resource`
+
+This prevents the chatbot from recreating all chunk embeddings unnecessarily on every app reload.
+
+### Vector Search
+
+The chatbot uses cosine similarity from Scikit-Learn to compare the user's question with the stored chunk embeddings.
+
+The function used is:
+
+`cosine_similarity()`
+
+The chatbot embeds the user's question, compares it to all chunk embeddings, sorts the similarity scores, and retrieves the top matching chunks.
+
+### Retrieval Setting
+
+The chatbot retrieves the top 3 most relevant chunks using:
+
+`top_k=3`
+
+This means the chatbot sends only the 3 most relevant chunks to GPT instead of sending the entire knowledge base.
+
+### RAG Workflow
+
+The chatbot follows this retrieval workflow:
+
+Question
+→ Question Embedding
+→ Compare with Chunk Embeddings
+→ Retrieve Top 3 Chunks
+→ Send Relevant Chunks to GPT-5.2
+→ Generate Answer
+
+### GPT Model Used
+
+The chatbot uses:
+
+`gpt-5.2`
+
+for answer generation.
+
+### Strict Prompt
+
+The chatbot uses a strict system prompt called:
+
+`STRICT_SYSTEM_PROMPT`
+
+The prompt tells the chatbot:
+
+* Answer only using the provided knowledge base.
+* Do not make up information.
+* If the answer is not clearly found in the knowledge base, say: `"I don't have info on that "`
+* Keep answers clear, recruiter-friendly, and professional.
+
+### Text Question Handling
+
+For text-only questions, the chatbot retrieves the top relevant chunks using vector search.
+
+Then it joins the retrieved chunks into:
+
+`relevant_context`
+
+The chatbot sends this relevant context and the user's question to GPT-5.2.
+
+### Image Upload Support
+
+The chatbot supports image upload using Streamlit's `st.file_uploader()`.
+
+Accepted image types are:
+
+* PNG
+* JPG
+* JPEG
+
+Uploaded images are displayed in the app using:
+
+`st.image()`
+
+### Image Processing
+
+The chatbot converts uploaded images into Base64 data URLs using the `image_file_to_data_url()` function.
+
+This allows the uploaded image to be sent to the OpenAI model as an image input.
+
+### Text + Image Handling
+
+If the user provides both text and an uploaded image, the chatbot sends:
+
+* The strict prompt
+* The retrieved relevant knowledge chunks
+* The user's question
+* The uploaded image
+
+to GPT-5.2.
+
+### Image-Only Handling
+
+If the user uploads only an image, the chatbot sends the image to GPT-5.2 with the instruction:
+
+`Describe this image.`
+
+### User Interface
+
+The chatbot interface is built with Streamlit.
+
+The app title is:
+
+`Siri's AI Portfolio Assistant`
+
+### Quick Actions
+
+The chatbot includes Quick Action buttons:
+
+* Project Overview
+* SQL Skills
+* Business Insights
+* Dashboard
+* Test Questions
+
+Each quick action sets a predefined question for the chatbot.
+
+### Test Questions Feature
+
+The chatbot includes a Test Questions section.
+
+When the Test Questions button is clicked, the app shows clickable test questions.
+
+When a test question is clicked, it becomes the user's input and is sent to the chatbot.
+
+### Chat Input
+
+The chatbot uses Streamlit's chat input:
+
+`st.chat_input("Ask about Siri's projects...")`
+
+This allows users to type natural-language questions.
+
+### Chat History
+
+The chatbot stores chat history using:
+
+`st.session_state.messages`
+
+Each message is saved as a dictionary with:
+
+* `user`
+* `bot`
+
+### Chat Display
+
+The chatbot displays the user's messages in red using HTML inside `st.markdown()`.
+
+The chatbot displays bot answers in green using HTML inside `st.markdown()`.
+
+### Error Handling
+
+The chatbot wraps the main logic in a `try` block.
+
+If an error happens, the app displays the error using:
+
+`st.error()`
+
+### Main Chatbot Capabilities
+
+The chatbot can:
+
+* Answer questions from a structured knowledge base.
+* Retrieve relevant chunks before answering.
+* Use embeddings and vector search.
+* Answer recruiter-style project questions.
+* Use a strict prompt to avoid hallucination.
+* Fall back when information is missing.
+* Accept uploaded images.
+* Handle text-only, image-only, and text-plus-image inputs.
+* Maintain chat history.
+* Provide clickable test questions.
+
+Chunk 15 → RAG and Vector Search Implementation
+
+## RAG and Vector Search Implementation
+
+### Purpose of This Section
+
+This section explains how the chatbot uses chunking, embeddings, and vector search to answer questions from the knowledge base.
+
+### Knowledge Source
+
+The chatbot uses `knowledge.txt` as its main knowledge source.
+
+The knowledge base is loaded into the app using the `load_knowledge()` function.
+
+### Chunking Method
+
+The chatbot uses the `chunk_knowledge()` function to split the knowledge base into separate chunks.
+
+The function checks for lines that start with:
+
+`Chunk `
+
+Each chunk is collected and stored in a list called:
+
+`knowledge_chunks`
+
+### Why Chunking Was Used
+
+Chunking allows the chatbot to break the knowledge base into smaller sections.
+
+Instead of sending the full `knowledge.txt` file to GPT for every question, the chatbot can search for only the most relevant chunks.
+
+### Embedding Model
+
+The chatbot uses OpenAI's embedding model:
+
+`text-embedding-3-small`
+
+This model converts text into embedding vectors.
+
+### Chunk Embeddings
+
+Each knowledge chunk is passed into the `get_embedding()` function.
+
+The chatbot creates embeddings for all chunks using:
+
+`create_chunk_embeddings()`
+
+The resulting chunk embeddings are stored as a NumPy array.
+
+### Caching Embeddings
+
+The chatbot uses Streamlit caching with:
+
+`@st.cache_resource`
+
+This helps avoid recomputing chunk embeddings every time the Streamlit app reruns.
+
+### Question Embedding
+
+When the user asks a question, the chatbot creates an embedding for the question using the same embedding model:
+
+`text-embedding-3-small`
+
+### Similarity Search
+
+The chatbot compares the question embedding with all chunk embeddings using:
+
+`cosine_similarity()`
+
+This helps the chatbot identify which chunks are most relevant to the user's question.
+
+### Top-K Retrieval
+
+The chatbot retrieves the top 3 most relevant chunks using:
+
+`top_k=3`
+
+The most similar chunks are selected using the similarity scores.
+
+### Retrieved Context
+
+The retrieved chunks are joined together into a variable called:
+
+`relevant_context`
+
+The chunks are separated using:
+
+`---`
+
+### GPT Answer Generation
+
+The chatbot sends only the retrieved relevant chunks to GPT-5.2 along with the user's question.
+
+This means GPT receives:
+
+* The strict system prompt
+* The relevant knowledge chunks
+* The user's question
+
+### RAG Flow
+
+The chatbot's RAG flow is:
+
+User Question
+→ Create Question Embedding
+→ Compare Question Embedding with Chunk Embeddings
+→ Retrieve Top 3 Relevant Chunks
+→ Send Relevant Chunks to GPT-5.2
+→ Generate Answer
+
+### Benefit of This Approach
+
+This approach makes the chatbot more focused because it retrieves relevant information before generating the answer.
+
+The chatbot does not need to send the entire knowledge base for text-only questions.
+
+### Models Used
+
+The chatbot uses:
+
+* `text-embedding-3-small` for embeddings
+* `gpt-5.2` for answer generation
+
+### Libraries Used for RAG
+
+The chatbot uses:
+
+* OpenAI API for embeddings and GPT responses
+* NumPy for storing embeddings as arrays
+* Scikit-Learn for cosine similarity
+* Streamlit cache for storing chunk embeddings efficiently
+
+### Retrieval Function
+
+The main retrieval function is:
+
+`retrieve_relevant_chunks()`
+
+This function:
+
+* Embeds the user's question
+* Compares it with chunk embeddings
+* Sorts the similarity scores
+* Selects the top matching chunks
+* Returns the retrieved chunks
+
+### Current Retrieval Setting
+
+The current retrieval setting is:
+
+`top_k=3`
+
+This means the chatbot retrieves 3 relevant chunks for each text question.
+)
+
+(PROJECT 3: SUPPLY CHAIN DEMAND FORECASTING AND LATE DELIVERY RISK PREDICTION
+
+Owner: Kshetrajna Siri Alluri
+
+Chunk 21 -> Project Overview
+
+## Project Overview
+
+### Business Problem
+
+Companies can lose revenue when demand is uncertain, inventory planning is weak, and orders are delivered late.
+
+This project focuses on using supply chain transaction data to understand demand patterns, forecast daily demand, and predict late delivery risk.
+
+Main business questions:
+
+1. What products and categories drive the most demand?
+2. Does demand change over time?
+3. Can daily demand be forecasted using historical demand patterns?
+4. Can late delivery risk be predicted using available order and shipping information?
+
+---
+
+Chunk 22 -> Dataset and Data Understanding
+
+## Dataset
+
+The project used the DataCo Supply Chain dataset.
+
+The dataset contained 180,519 records and 53 columns.
+
+It included order details, product information, customer and market details, sales values, shipping information, delivery status, and late delivery risk.
+
+The dataset was loaded using Pandas with encoding="latin1" because the CSV was not UTF-8 encoded.
+
+### Important Columns
+
+* order date (DateOrders)
+* Product Name
+* Category Name
+* Order Item Quantity
+* Sales
+* Delivery Status
+* Late_delivery_risk
+* Days for shipping (real)
+* Days for shipment (scheduled)
+* Shipping Mode
+* Market
+
+These columns made the dataset suitable for analyzing product demand, delivery performance, and late delivery risk.
+
+---
+
+Chunk 23 -> Exploratory Data Analysis
+
+## Exploratory Data Analysis
+
+The dataset contained 118 unique products.
+
+Order quantity analysis showed:
+
+* Average order quantity: 2.13 units
+* Median order quantity: 1 unit
+* Maximum order quantity: 5 units
+
+### Top Products by Total Units Sold
+
+* Perfect Fitness Perfect Rip Deck: 73,698 units
+* Nike Men's Dri-FIT Victory Golf Polo: 62,956 units
+* O'Brien Men's Neoprene Life Vest: 57,803 units
+
+### Top Categories by Total Units Sold
+
+* Cleats: 73,734 units
+* Women's Apparel: 62,956 units
+* Indoor/Outdoor Games: 57,803 units
+
+### Delivery Analysis
+
+Late deliveries were common.
+
+Late delivery records: 98,977
+
+Non-late delivery records: 81,542
+
+Delivery status breakdown:
+
+* Late delivery: 98,977
+* Advance shipping: 41,592
+* Shipping on time: 32,196
+* Shipping canceled: 7,754
+
+This showed that more than half of the orders were associated with late delivery risk.
+
+---
+
+Chunk 24 -> Demand Forecasting
+
+## Demand Forecasting
+
+The first forecasting approach aggregated demand monthly.
+
+After feature engineering, only about 35 usable observations remained.
+
+Since this was too small for a strong forecasting model, the pipeline was redesigned at the daily level.
+
+A daily demand dataset was created by grouping order quantities by date.
+
+This produced 1,127 daily demand observations.
+
+### Features Created
+
+* Year
+* Month
+* DayOfWeek
+* Lag_1
+* Rolling_7_Day_Avg
+
+### Train-Test Split
+
+A time-based split was used.
+
+* Training data: First 896 days
+* Testing data: Remaining 225 days
+
+### Model Used
+
+Random Forest Regressor
+
+### Performance
+
+MAE: 154.63
+
+### Feature Importance
+
+* Rolling_7_Day_Avg: 44.0%
+* Lag_1: 28.4%
+* Month: 13.0%
+* DayOfWeek: 10.2%
+* Year: 4.3%
+
+### Main Finding
+
+Recent demand trends were the strongest predictors of future demand.
+
+The 7-day rolling average and previous-day demand explained most of the model's predictive power.
+
+---
+
+Chunk 25 -> Late Delivery Risk Prediction
+
+## Late Delivery Risk Prediction
+
+The second machine learning task was to predict Late_delivery_risk.
+
+### Initial Feature
+
+Shipping_Delay was created:
+
+Shipping_Delay = Days for shipping (real) - Days for shipment (scheduled)
+
+The initial model achieved approximately 97.5% accuracy.
+
+However, this was identified as data leakage because actual shipping time would not be known before prediction.
+
+### Leakage-Free Model
+
+The model was rebuilt using:
+
+* Order Item Quantity
+* Days for shipment (scheduled)
+
+### Performance
+
+Accuracy: 69.16%
+
+### Feature Importance
+
+* Days for shipment (scheduled): 99.95%
+* Order Item Quantity: 0.05%
+
+---
+
+Chunk 26 -> Feature Engineering and Model Improvement
+
+## Feature Engineering and Model Improvement
+
+Additional categorical variables were added:
+
+* Shipping Mode
+* Market
+* Category Name
+
+These variables were encoded using one-hot encoding.
+
+The final feature set contained 58 columns.
+
+### Results
+
+Accuracy after retraining: 68.89%
+
+### Observation
+
+Adding Shipping Mode, Market, and Category Name did not improve model performance.
+
+The strongest non-leaking predictor remained scheduled shipment duration.
+
+---
+
+Chunk 27 -> Key Findings
+
+## Key Findings
+
+1. Demand was concentrated among a small number of products and categories.
+2. Recent demand trends were the strongest predictors of future daily demand.
+3. Monthly and weekly patterns influenced demand.
+4. More than half of the orders had late delivery risk.
+5. The first late delivery model achieved high accuracy because of data leakage.
+6. After removing leakage, the realistic model achieved about 69% accuracy.
+7. Additional categorical features did not improve performance.
+8. More features did not automatically lead to better predictive performance.
+
+---
+
+Chunk 28 -> Business Recommendations
+
+## Business Recommendations
+
+* Inventory planning should rely heavily on recent demand trends.
+* The 7-day rolling average and previous-day demand should be monitored closely.
+* High-demand products and categories should receive forecasting priority.
+* Scheduled shipment duration should be monitored because it was the strongest realistic predictor of late delivery risk.
+* Models should always be checked for data leakage before reporting performance.
+
+---
+
+Chunk 29 -> Tools and Models Used
+
+## Tools Used
+
+* Python
+* Pandas
+* Scikit-learn
+* Matplotlib
+* Jupyter Notebook
+
+## Models Used
+
+* Random Forest Regressor for daily demand forecasting
+* Random Forest Classifier for late delivery risk prediction
+)

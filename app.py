@@ -1,9 +1,10 @@
 import os
-import json
 import base64
+import numpy as np
 import streamlit as st
 from dotenv import load_dotenv
 from openai import OpenAI
+from sklearn.metrics.pairwise import cosine_similarity
 
 # Load API key
 load_dotenv(dotenv_path=".env")
@@ -26,49 +27,129 @@ def image_file_to_data_url(uploaded_file):
 
 def load_knowledge():
     try:
-        with open("knowledge.txt", "r", encoding="utf-8") as file:
+        with open("knowledge.txt11.txt", "r", encoding="utf-8") as file:
             return file.read()
     except FileNotFoundError:
         return ""
 
-# Tool (Phase 4)
-def get_college_contact_info():
-    return {
-        "phone": "99999",
-        "email": "abccollege@gmail.com",
-        "location": "Madhapur, Hyderabad"
-    }
-
 knowledge_text = load_knowledge()
+
+def chunk_knowledge(text):
+    chunks = []
+    current_chunk = ""
+
+    for line in text.splitlines():
+        if line.startswith("Chunk "):
+            if current_chunk.strip():
+                chunks.append(current_chunk.strip())
+            current_chunk = line + "\n"
+        else:
+            current_chunk += line + "\n"
+
+    if current_chunk.strip():
+        chunks.append(current_chunk.strip())
+
+    return chunks
+
+knowledge_chunks = chunk_knowledge(knowledge_text)
+
+def get_embedding(text):
+    response = client.embeddings.create(
+        model="text-embedding-3-small",
+        input=text
+    )
+    return response.data[0].embedding
+
+@st.cache_resource
+def create_chunk_embeddings(chunks):
+    embeddings = []
+
+    for chunk in chunks:
+        embeddings.append(get_embedding(chunk))
+
+    return np.array(embeddings)
+
+def retrieve_relevant_chunks(question, chunks, chunk_embeddings, top_k=3):
+    question_embedding = np.array(get_embedding(question)).reshape(1, -1)
+
+    similarities = cosine_similarity(question_embedding, chunk_embeddings)[0]
+
+    top_indices = similarities.argsort()[-top_k:][::-1]
+
+    retrieved_chunks = [chunks[i] for i in top_indices]
+
+    return retrieved_chunks
+
+chunk_embeddings = create_chunk_embeddings(knowledge_chunks)
+
+STRICT_SYSTEM_PROMPT = """
+You are Siri's AI Portfolio Assistant.
+
+Rules:
+1. Answer ONLY using the knowledge base provided.
+2. Do NOT make up information.
+3. If the answer is not clearly found in the knowledge base, say:
+   "I don't have info on that "
+4. Keep answers clear, recruiter-friendly, and professional.
+"""
+
+TEST_QUESTIONS = [
+    "Give me an overview of this project",
+    "What SQL skills were demonstrated in this project?",
+    "What business insights were discovered?",
+    "Explain the Power BI dashboard",
+    "What did Siri use LAG() for?",
+    "What KPIs were analyzed?",
+    "What problem does this project solve?"
+]
 
 # -----------------------------
 # UI
 # -----------------------------
-st.title("Multimodal Chatbot with RAG")
+st.title("Siri's AI Portfolio Assistant")
 
 # Chat history
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Quick buttons (Phase 5)
-st.subheader("Quick Actions")
-col1, col2, col3, col4 = st.columns(4)
+# Show/hide test questions
+if "show_test_questions" not in st.session_state:
+    st.session_state.show_test_questions = False
 
-if col1.button("Show Email"):
-    user_input = "What is the email of ABC College?"
-elif col2.button("Show Phone"):
-    user_input = "What is the phone number?"
-elif col3.button("Show Location"):
-    user_input = "Where is the college located?"
-elif col4.button("Show Timings"):
-    user_input = "What are the office timings?"
+# Quick buttons
+st.subheader("Quick Actions")
+col1, col2, col3, col4, col5 = st.columns(5)
+
+if col1.button("Project Overview"):
+    user_input = "Give me an overview of this project"
+elif col2.button("SQL Skills"):
+    user_input = "What SQL skills were demonstrated in this project?"
+elif col3.button("Business Insights"):
+    user_input = "What business insights were discovered?"
+elif col4.button("Dashboard"):
+    user_input = "Explain the Power BI dashboard"
+elif col5.button("Test Questions"):
+    st.session_state.show_test_questions = not st.session_state.show_test_questions
+    user_input = None
 else:
-    user_input = st.text_input("Enter your message:")
+    user_input = None
+
+if st.session_state.show_test_questions:
+    st.markdown("**Click a test question:**")
+
+    for i, question in enumerate(TEST_QUESTIONS):
+        if st.button(question, key=f"test_q_{i}"):
+            user_input = question
 
 uploaded_image = st.file_uploader("Upload an image", type=["png", "jpg", "jpeg"])
 
 if uploaded_image:
     st.image(uploaded_image, caption="Uploaded image")
+
+typed_input = st.chat_input("Ask about Siri's projects...")
+
+if typed_input:
+    user_input = typed_input
 
 # -----------------------------
 # Main logic
@@ -79,6 +160,15 @@ if user_input or uploaded_image:
         if user_input and uploaded_image:
             image_data_url = image_file_to_data_url(uploaded_image)
 
+            retrieved_chunks = retrieve_relevant_chunks(
+                user_input,
+                knowledge_chunks,
+                chunk_embeddings,
+                top_k=3
+            )
+
+            relevant_context = "\n\n---\n\n".join(retrieved_chunks)
+
             response = client.responses.create(
                 model="gpt-5.2",
                 input=[
@@ -87,7 +177,7 @@ if user_input or uploaded_image:
                         "content": [
                             {
                                 "type": "input_text",
-                                "text": f"Knowledge Base:\n{knowledge_text}\n\nQuestion: {user_input}"
+                                "text": f"{STRICT_SYSTEM_PROMPT}\n\nRelevant Knowledge Chunks:\n{relevant_context}\n\nQuestion: {user_input}"
                             },
                             {
                                 "type": "input_image",
@@ -97,6 +187,7 @@ if user_input or uploaded_image:
                     }
                 ]
             )
+            answer = response.output_text
 
         # Case 2: image only
         elif uploaded_image:
@@ -114,24 +205,31 @@ if user_input or uploaded_image:
                     }
                 ]
             )
+            answer = response.output_text
 
-        # Case 3: text only (RAG + Tool)
+        # Case 3: text only
         else:
-            if "email" in user_input.lower() or "phone" in user_input.lower() or "contact" in user_input.lower():
-                tool_result = get_college_contact_info()
-                answer = f"Phone: {tool_result['phone']}\nEmail: {tool_result['email']}\nLocation: {tool_result['location']}"
-            else:
-                response = client.responses.create(
-                    model="gpt-5.2",
-                    input=f"""Answer from this knowledge base:
+            retrieved_chunks = retrieve_relevant_chunks(
+                user_input,
+                knowledge_chunks,
+                chunk_embeddings,
+                top_k=3
+            )
 
-{knowledge_text}
+            relevant_context = "\n\n---\n\n".join(retrieved_chunks)
+
+            response = client.responses.create(
+                model="gpt-5.2",
+                input=f"""{STRICT_SYSTEM_PROMPT}
+
+Relevant Knowledge Chunks:
+{relevant_context}
 
 Question:
 {user_input}
 """
-                )
-                answer = response.output_text
+            )
+            answer = response.output_text
 
         # Save to chat history
         st.session_state.messages.append({"user": user_input, "bot": answer})
@@ -145,5 +243,12 @@ Question:
 st.subheader("Chat")
 
 for msg in st.session_state.messages:
-    st.markdown(f"**You:** {msg['user']}")
-    st.markdown(f"**Bot:** {msg['bot']}")
+    st.markdown(
+        f"<span style='color:red; font-weight:bold;'>You:</span> {msg['user']}",
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        f"<span style='color:Green; font-weight:bold;'>Bot:</span> {msg['bot']}",
+        unsafe_allow_html=True
+    )
